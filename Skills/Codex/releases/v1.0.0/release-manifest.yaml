@@ -1,0 +1,45 @@
+schema_version: '1.0'
+release_id: ainovel-article-codex-v1.0.0
+version: 1.0.0
+status: development_release_candidate
+built_at: '2026-09-08T12:29:05Z'
+time_policy: deterministic_product_source_epoch
+archive_count: 2
+archives:
+- filename: ainovel-article-optimization-50k-codex-plugin-v1.0.0.zip
+  product_id: article-optimization-50k
+  artifact_type: codex-personal-plugin
+  target: Codex PersonalPlugin
+  source_root: ArticleOptimization50K/Skills/Codex/PersonalPlugin/src
+  source_tree_sha256: 08F192DB6B8D800661B393A8071D1E3D61942F56F51E035746C974704630EDB7
+  package_manifest_sha256: 2EC837D021F4B6FA5B0F83851032B82378C46E34544DC5408FD3ED5D3A04B9D5
+  archive_sha256: DBE93A505C09EF3B4BCC3914F4A3DAFDB0118DD014EE306E767B690DFC91BD43
+  archive_bytes: 191541
+  source_files: 88
+  archive_files: 89
+  source_bytes: 456756
+  root_policy: plugin-files-at-archive-root
+  directory_entries: 0
+  utf8_nfc: passed
+  path_and_privacy: passed
+  clean_extraction: passed
+  deterministic_rebuild: passed
+- filename: ainovel-article-optimization-50k-skillhub-v1.0.0.zip
+  product_id: article-optimization-50k
+  artifact_type: codex-skillhub
+  target: Codex SkillHub
+  source_root: ArticleOptimization50K/Skills/Codex/SkillHub/src
+  source_tree_sha256: FFC7FC61250FB133A7D7C51F799133F7B021C58A59FAE287EAEADE7B859288DA
+  package_manifest_sha256: 55077C867291619FB8B91A9EB410FBDD47206C6F7084BF5816C51F172E63F80D
+  archive_sha256: 66451D167898C5C5A11D2AB191CBB10634A52EEEFBC00457240A69346510681C
+  archive_bytes: 183509
+  source_files: 87
+  archive_files: 88
+  source_bytes: 455297
+  root_policy: skill-files-at-archive-root
+  directory_entries: 0
+  utf8_nfc: passed
+  path_and_privacy: passed
+  clean_extraction: passed
+  deterministic_rebuild: passed
+evidence_boundary: archives, manifests, hashes, path safety and clean extraction only; not runtime, model, semantic quality, author acceptance or formal release

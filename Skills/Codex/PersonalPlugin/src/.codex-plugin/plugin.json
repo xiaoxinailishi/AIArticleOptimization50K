@@ -1,0 +1,26 @@
+{
+  "name": "ainovel-article-optimization-50k",
+  "version": "1.0.0-dev",
+  "description": "使用AINovelWritingSuite文章产品规则库优化不超过50000个Unicode字符的既有TXT、Markdown或粘贴文本。当任务需要原稿SHA锁定、作者选择优化范围、语义分段、候选改写、全文独立复核、差异交付或断点恢复时使用；50001字符必须在运行、候选和模型调用创建前阻断。",
+  "author": {
+    "name": "小新爱历史"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "五万字内文章优化",
+    "shortDescription": "对不超过50,000个Unicode字符的既有文章做只读原稿锁定、语义分段、候选优化、独立全文复核与作者确认导出",
+    "longDescription": "基于AINovelWritingSuite正式产品规则库执行对不超过50,000个Unicode字符的既有文章做只读原稿锁定、语义分段、候选优化、独立全文复核与作者确认导出；保留作者裁决、独立候选、失效重跑和分层证据边界。",
+    "developerName": "小新爱历史",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "先做50000字符前置检查，再按保护项优化这篇文章。",
+      "为这篇文章生成语义分段计划，确保重叠区只读。",
+      "独立复核合成候选并给出原稿差异与未清零项。"
+    ],
+    "brandColor": "#725AC1"
+  }
+}

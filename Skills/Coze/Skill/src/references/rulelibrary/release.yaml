@@ -1,0 +1,38 @@
+schema_version: '1.0'
+product_id: article-optimization-50k
+version: 1.0.0-dev
+status: development_snapshot
+built_at: '2026-09-08T12:29:05Z'
+time_policy: deterministic_source_epoch
+builder: BuildAndRelease/scripts/Build-ProductRuleLibrary.ps1
+suite_version: 1.0.0-dev
+weights_version: 1.0.0
+shared_core_version: 1.0.0-dev
+source_manifest_sha256: A969663273A3590A4595DBFEB721F5AB2E18DC082E76DB3FD3677CEC50496D87
+compatibility:
+  required_contract_families:
+  - T06
+  - T07
+  - T11
+  - T12
+  - T14
+  - T16
+  - T17
+  minimum_runtime_capabilities:
+  - utf8_and_unicode_nfc
+  - sha256
+  - yaml_json_jsonl
+  - atomic_file_or_directory_replace
+  - author_gate_state
+  - invalidation_and_resume
+  - unicode_code_point_count_before_project_run_candidate_and_model_call_creation
+  - immutable_original_and_separate_candidate
+  - semantic_segmentation_with_single_write_owner
+  - independent_fulltext_reread
+edit_policy: GENERATED_READ_ONLY
+candidate_selection:
+  path: candidate-workspace-selection.yaml
+  sha256: 209F3358F646FB6F539A53BE7877131C02B26DDB3712939B860C6DBD964D38DA
+  workspace_id: RC-LIGHT-20260908-01
+  identity: review_candidate
+  publish_status: not_published

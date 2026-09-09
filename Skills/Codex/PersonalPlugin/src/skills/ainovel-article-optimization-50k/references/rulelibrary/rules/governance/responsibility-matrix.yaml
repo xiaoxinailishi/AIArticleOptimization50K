@@ -1,0 +1,356 @@
+schema_version: '1.0'
+matrix_id: ARTICLE-OPTIMIZATION-50K-RULE-RESPONSIBILITY-MATRIX
+version: 1.0.0-dev
+adjudicated_at: '2026-09-06T22:47:10+08:00'
+actor: main_ai
+manifest: rules/governance/manifest.yaml
+policies:
+  primary_responsibility: exactly_one_unique_primary_per_active_rule
+  automatic_rule_author_gate: false
+  corpus_scope: R01语料抽样只限制权重研究来源，不缩减通用硬规则。
+  repair_boundary: 文章候选先由RULE-08实际修改，再由RULE-15独立复核并退回RULE-08；核验规则不得直接改文。
+  programmatic_chinese_boundary: RULE-14只对文章候选执行独立程序判断式中文核验；写前写中预防由RULE-12负责。
+  orchestration_boundary: RULE-13负责编排与恢复，不增加逐规则作者闸门。
+  article_object_boundary: 原稿只读；候选独立；不创建母纲、卷纲、W、C或跨卷交接对象。
+  article_structure_boundary: 明显结构或因果修复只在作者选择的优化目标和保护项范围内进行。
+  article_rule_14_boundary: RULE-14在文章产品执行合成稿独立程序判断式中文核验，不沿用小说阶段或对象名。
+rules:
+- rule_id: RULE-01
+  source_path: SharedCore/rules/current/01_作者裁决与规则优先级.md
+  primary_responsibility: author_authority_and_rule_priority
+  responsibility_summary: 固定作者最高裁决、任务范围、冲突优先级与未经授权不得越层的边界。
+  stages:
+  - article_project_init
+  - author_scope_selection
+  - all_execution
+  embedded_prevention: []
+  author_gate: false
+  requires: []
+  produces:
+  - authority_and_scope_decision
+  downstream_consumers:
+  - ArticleOptimization50K
+  - execution_orchestrator
+  invalidates:
+  - active_task_scope
+  - downstream_rule_decisions
+  - product_run_snapshot
+  overlaps_with: []
+  status: active
+- rule_id: RULE-02
+  source_path: SharedCore/rules/current/02_事实设定与证据分层.md
+  primary_responsibility: fact_setting_and_evidence_truth
+  responsibility_summary: 维护作品内事实与作品外证据两条真值轴，并约束事实变更传播。
+  stages:
+  - article_baseline
+  - author_scope_selection
+  - segment_revision
+  - fulltext_audit
+  embedded_prevention: []
+  author_gate: false
+  requires:
+  - RULE-01
+  produces:
+  - fact_and_evidence_classification
+  downstream_consumers:
+  - article_truth_ledger
+  - ArticleOptimization50K
+  invalidates:
+  - article_baseline
+  - segment_candidates
+  - article_fulltext_audits
+  overlaps_with:
+  - RULE-05:professional_evidence_specialization
+  status: active
+- rule_id: RULE-03
+  source_path: SharedCore/rules/current/03_人物关系声线与权限.md
+  primary_responsibility: character_relationship_voice_and_permission
+  responsibility_summary: 约束人物关系、称呼、声线、知情与行动权限的角色级基线。
+  stages:
+  - article_baseline
+  - segment_revision
+  - fulltext_audit
+  embedded_prevention: []
+  author_gate: false
+  requires:
+  - RULE-01
+  - RULE-02
+  produces:
+  - character_relationship_voice_permission_baseline
+  downstream_consumers:
+  - article_character_voice_ledger
+  - article_segment_execution_pack
+  - article_dialogue_audit
+  - ArticleOptimization50K
+  invalidates:
+  - article_character_baseline
+  - segment_candidates
+  - article_voice_evidence
+  overlaps_with:
+  - RULE-07:scene_state_specialization
+  - RULE-12:readability_voice_verification
+  status: active
+- rule_id: RULE-05
+  source_path: SharedCore/rules/current/05_专业内容技术制度与安全.md
+  primary_responsibility: professional_system_safety_and_reality_constraints
+  responsibility_summary: 对专业、技术、制度、医疗、战争等内容实施来源、现实约束与安全边界。
+  stages:
+  - article_baseline
+  - segment_revision
+  - fulltext_audit
+  embedded_prevention: []
+  author_gate: false
+  requires:
+  - RULE-01
+  - RULE-02
+  produces:
+  - professional_constraint_and_safety_record
+  downstream_consumers:
+  - article_research_records
+  - article_segment_execution_pack
+  - article_safety_audit
+  - ArticleOptimization50K
+  invalidates:
+  - professional_claims
+  - protected_constraints
+  - article_safety_acceptance
+  overlaps_with:
+  - RULE-02:evidence_truth_owner
+  status: active
+- rule_id: RULE-07
+  source_path: SharedCore/rules/current/07_时空在场身体知情连续性规则.md
+  primary_responsibility: spatiotemporal_presence_body_knowledge_continuity
+  responsibility_summary: 维护时间、地点、在场、身体、物件、知情与动作状态的连续可追踪性。
+  stages:
+  - article_baseline
+  - segment_revision
+  - fulltext_continuity
+  embedded_prevention: []
+  author_gate: false
+  requires:
+  - RULE-02
+  - RULE-03
+  produces:
+  - article_continuity_state_and_violation_record
+  downstream_consumers:
+  - article_segment_execution_pack
+  - article_continuity_ledger
+  - article_fulltext_audit
+  - ArticleOptimization50K
+  invalidates:
+  - affected_segment_outputs
+  - downstream_continuity_evidence
+  - article_assembly
+  overlaps_with:
+  - RULE-03:character_baseline_owner
+  - RULE-15:reader_information_order_only
+  status: active
+- rule_id: RULE-08
+  source_path: SharedCore/rules/current/08_语言去AI腔与动态标题规则.md
+  primary_responsibility: text_revision_de_ai_title_and_density
+  responsibility_summary: 在08/15/14写后规则链中负责实际语言修改、双词典校订、必要密度调整和正文后动态标题处理。
+  stages:
+  - article_segment_revision
+  - article_fulltext_repair
+  embedded_prevention:
+  - dual_dictionary_prewrite_and_inwriting
+  author_gate: false
+  requires:
+  - RULE-02
+  - RULE-03
+  - RULE-05
+  - RULE-07
+  - RULE-12
+  produces:
+  - revised_text
+  - rule_08_change_batch
+  - dynamic_title_candidates
+  downstream_consumers:
+  - RULE-15
+  - precheck
+  - RULE-14
+  - ArticleOptimization50K
+  invalidates:
+  - RULE-15:evidence
+  - article_segment_precheck:evidence
+  - RULE-14:article_audit_evidence
+  - downstream_article_text_audits
+  overlaps_with:
+  - RULE-12:independent_readability_evidence
+  - RULE-15:auditor_returns_findings_to_rule_08
+  status: active
+- rule_id: RULE-09
+  source_path: SharedCore/rules/current/09_版本存证TXT与索引同步规则.md
+  primary_responsibility: version_provenance_txt_and_business_links
+  responsibility_summary: 维护版本存证、派生TXT、SHA、索引和业务关联的提交与追溯一致性。
+  stages:
+  - original_lock
+  - candidate_lock
+  - delivery
+  - recovery
+  embedded_prevention: []
+  author_gate: false
+  requires:
+  - RULE-01
+  - RULE-02
+  produces:
+  - version_provenance_record
+  - derived_txt
+  - relationship_index
+  downstream_consumers:
+  - file_commit_coordinator
+  - author_delivery
+  - release_audit
+  - ArticleOptimization50K
+  invalidates:
+  - derived_txt
+  - indexes
+  - relationship_checks
+  - delivery_manifest
+  overlaps_with:
+  - RULE-13:runtime_recovery_owner
+  status: active
+- rule_id: RULE-12
+  source_path: SharedCore/rules/current/12_正文可读性人物声纹与世界内语言校验.md
+  primary_responsibility: readability_voice_world_language_and_article_inwriting_prevention
+  responsibility_summary: 负责文章写前写中可读性、人物声纹、世界内语言与程序判断式中文预防提示，并在合成后独立复核相关维度。
+  stages:
+  - article_prewrite
+  - article_segment_revision
+  - article_fulltext_readability_audit
+  embedded_prevention:
+  - article_segment_inwriting_prevention
+  author_gate: false
+  requires:
+  - RULE-02
+  - RULE-03
+  - RULE-05
+  - RULE-07
+  produces:
+  - article_inwriting_prevention_evidence
+  - article_readability_voice_world_language_evidence
+  downstream_consumers:
+  - article_segment_execution_pack
+  - RULE-08
+  - RULE-14
+  - article_fulltext_audit
+  - ArticleOptimization50K
+  invalidates:
+  - article_segment_execution_pack
+  - readability_evidence
+  - voice_evidence
+  - world_language_evidence
+  overlaps_with:
+  - RULE-03:character_baseline_owner
+  - RULE-08:repair_executor
+  - RULE-14:article_programmatic_chinese_auditor
+  status: active
+- rule_id: RULE-13
+  source_path: SharedCore/rules/current/13_AI执行编排作者介入与运行恢复规则.md
+  primary_responsibility: execution_orchestration_author_intervention_and_recovery
+  responsibility_summary: 编排阶段、作者介入点、上下文检查点、失败恢复与继续边界，不代替任何语义规则。
+  stages:
+  - all_execution
+  - pause_resume
+  - failure_recovery
+  embedded_prevention: []
+  author_gate: false
+  requires:
+  - RULE-01
+  - RULE-09
+  produces:
+  - execution_state
+  - checkpoint
+  - resume_receipt
+  downstream_consumers:
+  - execution_orchestrator
+  - recovery_engine
+  - user_interface
+  - ArticleOptimization50K
+  invalidates:
+  - active_execution_pack
+  - stale_resume_receipt
+  - downstream_run_state
+  overlaps_with:
+  - RULE-01:author_authority_owner
+  - RULE-09:file_provenance_owner
+  status: active
+- rule_id: RULE-14
+  source_path: SharedCore/rules/current/14_正文成稿后程序判断式中文专项核验规则.md
+  primary_responsibility: independent_article_programmatic_chinese_audit
+  responsibility_summary: 对合成后的文章候选执行独立程序判断式中文专项核验；只登记并退回RULE-08，不直接改文。
+  stages:
+  - article_post_assembly_programmatic_chinese_audit
+  embedded_prevention:
+  - RULE-12:article_segment_inwriting_prevention
+  author_gate: false
+  requires:
+  - RULE-12:article_segment_inwriting_prevention
+  - RULE-08
+  - RULE-15
+  - ARTICLE-FULLTEXT-PRECHECK
+  - RULE-07:article_fulltext_continuity
+  produces:
+  - article_programmatic_chinese_audit_record
+  downstream_consumers:
+  - article_candidate_sha_lock
+  - author_delivery
+  - ArticleOptimization50K
+  invalidates:
+  - article_candidate_sha_lock
+  - downstream_article_text_audits
+  - author_delivery
+  overlaps_with:
+  - RULE-12:article_inwriting_prevention_owner
+  - RULE-15:pragmatics_auditor
+  - RULE-08:repair_executor
+  status: active
+- rule_id: RULE-15
+  source_path: SharedCore/rules/current/15_中文口语语用与信息动作顺序校验规则.md
+  primary_responsibility: independent_chinese_pragmatics_information_action_review
+  responsibility_summary: 在分段或全文候选完成08改文后独立复核中文语用及信息动作顺序，只登记问题并退回08。
+  stages:
+  - article_segment_post_rule_08_review
+  - article_fulltext_post_rule_08_review
+  embedded_prevention: []
+  author_gate: false
+  requires:
+  - RULE-03
+  - RULE-07
+  - RULE-08
+  - RULE-12
+  produces:
+  - rule_15_review_record
+  - return_to_rule_08_findings
+  downstream_consumers:
+  - RULE-08
+  - precheck
+  - RULE-14
+  - ArticleOptimization50K
+  invalidates:
+  - article_segment_precheck:evidence
+  - RULE-14:article_audit_evidence
+  - article_candidate_sha_lock
+  - downstream_article_text_audits
+  overlaps_with:
+  - RULE-08:repair_executor
+  - RULE-07:state_continuity_owner
+  - RULE-12:readability_voice_owner
+  status: active
+product_id: article-optimization-50k
+source_matrix_id: SHAREDCORE-RULE-RESPONSIBILITY-MATRIX
+article_dependency_adaptations:
+- rule_id: RULE-07
+  removed_novel_only_dependencies:
+  - RULE-04
+  article_replacement:
+  - T12 author-selected goals and protected constraints
+  - article design feature pack
+  - article full-text truth and continuity ledger
+- rule_id: RULE-08
+  removed_novel_only_dependencies:
+  - RULE-04
+  article_replacement:
+  - T12 author-selected goals and protected constraints
+  - article design feature pack
+  - article full-text truth and continuity ledger

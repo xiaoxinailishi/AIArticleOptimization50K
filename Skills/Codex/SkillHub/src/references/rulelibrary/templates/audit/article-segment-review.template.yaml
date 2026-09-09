@@ -1,0 +1,16 @@
+schema_version: '1.0'
+template_only: true
+object_type: article-segment-review
+segment_id: ''
+source_sha256: ''
+candidate_sha256: ''
+write_owner_range:
+  start: 0
+  end: 0
+overlap_read_only: true
+protected_items_checked: []
+rule_08_change_count: 0
+rule_15_findings: []
+retained_count: 0
+unresolved_count: 0
+status: ''

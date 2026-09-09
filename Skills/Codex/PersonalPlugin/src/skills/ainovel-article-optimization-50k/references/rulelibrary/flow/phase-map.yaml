@@ -1,0 +1,129 @@
+schema_version: '1.0'
+product_id: article-optimization-50k
+character_limit:
+  metric: unicode_code_points
+  maximum: 50000
+  check_before: project_run_candidate_and_model_call_creation
+  boundary_cases:
+  - characters: 50000
+    result: allow_project_creation
+  - characters: 50001
+    result: block_without_run_candidate_or_model_call
+object_policy:
+  source: immutable_sha_locked_original
+  candidate: separate_until_author_confirmation
+  segmentation: semantic_boundaries_with_read_only_overlap_and_single_write_owner
+  forbidden_objects:
+  - mother_outline
+  - volume_outline
+  - work_unit_w
+  - formal_chapter_c
+  - cross_volume_handoff
+author_gate_policy: 作者先选择优化目标、保护项和允许的结构改动；完成全文复核后再决定是否采用候选。
+phases:
+- phase_id: preflight_character_limit
+  purpose: 按Unicode字符数在任何运行、候选或模型调用创建前执行50000上限检查
+  rules:
+  - RULE-01
+  - RULE-13
+  contracts:
+  - T12
+  - T17
+  author_gate: false
+- phase_id: original_lock_and_baseline_diagnosis
+  purpose: 锁定只读原稿SHA并从标题到末字建立结构、语义、人物、术语和保护基线
+  rules:
+  - RULE-01
+  - RULE-02
+  - RULE-03
+  - RULE-05
+  - RULE-07
+  - RULE-09
+  - RULE-12
+  contracts:
+  - T06
+  - T11
+  - T12
+  - T14
+  author_gate: false
+- phase_id: author_scope_selection
+  purpose: 由作者选择优化目标、保护项及是否允许明显结构或因果修复
+  rules:
+  - RULE-01
+  - RULE-02
+  - RULE-13
+  contracts:
+  - T12
+  - T16
+  author_gate: true
+- phase_id: semantic_segmentation
+  purpose: 按章节、场景或语义边界分段，重叠上下文只读且每个范围只有一个写入所有者
+  rules:
+  - RULE-02
+  - RULE-03
+  - RULE-07
+  - RULE-09
+  - RULE-13
+  contracts:
+  - T06
+  - T11
+  - T12
+  - T14
+  author_gate: false
+- phase_id: segment_candidate_revision
+  purpose: 只在授权目标内生成独立分段候选并执行08修改、15独立复核及相关审计
+  rules:
+  - RULE-02
+  - RULE-03
+  - RULE-05
+  - RULE-07
+  - RULE-08
+  - RULE-09
+  - RULE-12
+  - RULE-13
+  - RULE-14
+  - RULE-15
+  contracts:
+  - T07
+  - T11
+  - T12
+  - T14
+  - T17
+  author_gate: false
+- phase_id: assembly_and_independent_fulltext_audit
+  purpose: 合成候选后重新从标题到末字核对指代、术语、连续性、重复聚集、声纹和段际接缝
+  rules:
+  - RULE-02
+  - RULE-03
+  - RULE-07
+  - RULE-08
+  - RULE-09
+  - RULE-12
+  - RULE-14
+  - RULE-15
+  contracts:
+  - T07
+  - T12
+  - T14
+  author_gate: false
+- phase_id: author_delivery_and_export
+  purpose: 交付原稿与候选差异、修改统计和未清零项，由作者确认后另存导出且不覆盖原路径
+  rules:
+  - RULE-01
+  - RULE-09
+  - RULE-13
+  contracts:
+  - T16
+  author_gate: true
+- phase_id: pause_resume_and_recovery
+  purpose: 以检查点、失效事件、运行快照、Outbox和调用尝试恢复，禁止自动重复模型调用
+  rules:
+  - RULE-01
+  - RULE-09
+  - RULE-13
+  contracts:
+  - T06
+  - T11
+  - T14
+  - T17
+  author_gate: true
