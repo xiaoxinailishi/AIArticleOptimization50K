@@ -1,0 +1,51 @@
+# ArticleOptimization50K 合同模板入口
+
+本目录只包含文章运行需要的T06、T07、T11、T12、T14、T16和T17合同族；不以小说合同改名伪造文章流程。空白模板必须复制成运行实例后填写。
+
+## 模板
+
+- [t06-context-checkpoint.template.yaml](templates/t06-context-checkpoint.template.yaml)
+- [t06-resume-receipt.template.yaml](templates/t06-resume-receipt.template.yaml)
+- [t07-audit-change.template.json](templates/t07-audit-change.template.json)
+- [t07-audit-run.template.yaml](templates/t07-audit-run.template.yaml)
+- [t11-execution-pack.template.json](templates/t11-execution-pack.template.json)
+- [t11-model-profile.template.yaml](templates/t11-model-profile.template.yaml)
+- [t11-read-receipt.template.json](templates/t11-read-receipt.template.json)
+- [t12-article-assembly.template.yaml](templates/t12-article-assembly.template.yaml)
+- [t12-article-project.template.yaml](templates/t12-article-project.template.yaml)
+- [t12-segment-plan.template.yaml](templates/t12-segment-plan.template.yaml)
+- [t14-invalidation-event.template.json](templates/t14-invalidation-event.template.json)
+- [t14-outbox-event.template.json](templates/t14-outbox-event.template.json)
+- [t14-run-snapshot.template.yaml](templates/t14-run-snapshot.template.yaml)
+- [t16-author-delivery.template.yaml](templates/t16-author-delivery.template.yaml)
+- [t16-author-finalization.template.yaml](templates/t16-author-finalization.template.yaml)
+- [t16-chapter-diff.template.json](templates/t16-chapter-diff.template.json)
+- [t17-call-attempt.template.json](templates/t17-call-attempt.template.json)
+- [t17-call-intent.template.json](templates/t17-call-intent.template.json)
+- [t17-runtime-binding.template.yaml](templates/t17-runtime-binding.template.yaml)
+- [t17-runtime-event.template.json](templates/t17-runtime-event.template.json)
+- [t17-runtime-profile.template.yaml](templates/t17-runtime-profile.template.yaml)
+
+## Schema
+
+- [t06-context-checkpoint.schema.json](schemas/t06-context-checkpoint.schema.json)
+- [t06-resume-receipt.schema.json](schemas/t06-resume-receipt.schema.json)
+- [t07-audit-change.schema.json](schemas/t07-audit-change.schema.json)
+- [t07-audit-run.schema.json](schemas/t07-audit-run.schema.json)
+- [t11-execution-pack.schema.json](schemas/t11-execution-pack.schema.json)
+- [t11-model-profile.schema.json](schemas/t11-model-profile.schema.json)
+- [t11-read-receipt.schema.json](schemas/t11-read-receipt.schema.json)
+- [t12-article-assembly.schema.json](schemas/t12-article-assembly.schema.json)
+- [t12-article-project.schema.json](schemas/t12-article-project.schema.json)
+- [t12-segment-plan.schema.json](schemas/t12-segment-plan.schema.json)
+- [t14-invalidation-event.schema.json](schemas/t14-invalidation-event.schema.json)
+- [t14-outbox-event.schema.json](schemas/t14-outbox-event.schema.json)
+- [t14-run-snapshot.schema.json](schemas/t14-run-snapshot.schema.json)
+- [t16-author-delivery.schema.json](schemas/t16-author-delivery.schema.json)
+- [t16-author-finalization.schema.json](schemas/t16-author-finalization.schema.json)
+- [t16-chapter-diff.schema.json](schemas/t16-chapter-diff.schema.json)
+- [t17-call-attempt.schema.json](schemas/t17-call-attempt.schema.json)
+- [t17-call-intent.schema.json](schemas/t17-call-intent.schema.json)
+- [t17-runtime-binding.schema.json](schemas/t17-runtime-binding.schema.json)
+- [t17-runtime-event.schema.json](schemas/t17-runtime-event.schema.json)
+- [t17-runtime-profile.schema.json](schemas/t17-runtime-profile.schema.json)

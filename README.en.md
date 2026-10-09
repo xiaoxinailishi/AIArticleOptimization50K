@@ -2,6 +2,14 @@
 
 [中文首页](README.md) | English
 
+## Current local library entry points (2026-10-09)
+
+The repository root now includes a complete [rule library](规则库/README.md) and separate [weight library](权重库/README.md). No historical directory is needed. Original RuleLibrary and embedded skill references remain for compatibility. This directory update does not change skill/rule versions or acceptance status.
+
+Copy-ready instruction for WorkBuddy or another AI with access to repository files:
+
+> Read Skills/Codex/SkillHub/src/SKILL.md completely and follow its required references. Start the full rules at 规则库/README.md and weights at 权重库/README.md; read relevant cards completely before adoption. Confirm manuscript location, editing goals, protected content and permission for structural changes. Read the whole text and select methods for actual problems. Preserve originals and save authorized candidates separately. Report inaccessible files or input beyond 50,000 Unicode characters; do not silently truncate.
+
 A rule library and AI skill package for revising existing Chinese text. Preserve the original, revise by semantic segments, conduct an independent full-text review, and let the author decide whether to adopt the result.
 
 The exact input limit is **50,000 Unicode characters**, not 50,000 English words. Input may be existing TXT, Markdown, or pasted text. This product does not create novel outlines, volume plans, detailed fiction plans, or a novel from scratch. This page is translated; the underlying library is primarily Chinese.

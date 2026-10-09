@@ -2,6 +2,14 @@
 
 中文首页 | [English](README.en.md)
 
+## 当前本地库入口（2026-10-09）
+
+仓库根目录已补齐完整[规则库](规则库/README.md)和独立[权重库](权重库/README.md)，不需要到历史目录寻找。原 RuleLibrary 和技能内部引用保留兼容；本次目录整理不改变技能、规则版本或验收状态。
+
+WorkBuddy 等能读取仓库文件的 AI 可使用以下提示词：
+
+> 先完整读取 Skills/Codex/SkillHub/src/SKILL.md 并按其引用读取必需文件。完整规则从规则库/README.md进入，权重从权重库/README.md进入，采用前完整读取相关卡片。先确认原稿位置、优化目标、必须保留的内容与结构调整权限，全文读取后按实际问题选权。保护原稿，另存授权的候选；无法读取文件或超过50,000个Unicode字符时明确说明，不静默截断。
+
 面向既有中文文章的优化规则库与 AI 技能包：先保护原稿，再按语义分段润色，最后进行独立全文复核，由作者决定是否采用。英文定位：**AI article polishing, Chinese text revision, long-form editing and full-text review up to 50,000 Unicode characters**。
 
 “五万字”的精确边界是 **50,000 个 Unicode 字符**，不是五万个英文单词。支持已有 TXT、Markdown 或粘贴文本；它不负责从零生成小说母纲、卷纲、细纲或完整小说。
