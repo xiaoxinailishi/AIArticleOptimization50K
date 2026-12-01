@@ -1,4 +1,4 @@
-# 五万字内文章润色 · AIArticleOptimization50K
+# AIArticleOptimization50K 五万字文字去Ai味优化
 
 中文首页 | [English](README.en.md)
 
