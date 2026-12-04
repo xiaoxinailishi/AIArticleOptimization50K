@@ -2,6 +2,10 @@
 
 中文首页 | [English](README.en.md)
 
+[下载 SkillHub v1.1.0](packages/aiarticleoptimization50k-1.1.0.zip)。普通 Excel 工作簿（.xlsx）支持文字提取、复审和按原单元格回填副本。Word 可按段落、表格定位文字；复杂排版与修订痕迹的回填尚未实测。
+
+Excel 可指定工作表和文字范围，例如「优化实施计划表 D 列的事项说明，保持公式和金额，复审后回填到 Excel 副本」。其他文件按可定位的文字块先转 TXT，再优化、复读和回填。详见[文件往返说明](Skills/Codex/SkillHub/src/references/file-roundtrip.md)。
+
 ## 当前本地库入口（2026-10-09）
 
 仓库根目录已补齐完整[规则库](规则库/README.md)和独立[权重库](权重库/README.md)，不需要到历史目录寻找。原 RuleLibrary 和技能内部引用保留兼容；本次目录整理不改变技能、规则版本或验收状态。

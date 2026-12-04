@@ -1,11 +1,13 @@
 ---
 name: ainovel-article-optimization-50k
-description: "在Coze中按显式输入输出合同指导50000个Unicode字符以内的文章优化；保留只读原稿、独立候选和作者确认边界，不声称执行本地文件、SHA或脚本事务。"
+description: "优化不超过50000个Unicode字符的既有文字。支持TXT、Markdown、粘贴文本，以及Excel等文件中的文字提取、分段优化、全文复审和按位置回填副本。在Coze中依赖调用方提供可核验的文件工具结果。"
 required_skills: []
 ---
 # 五万字内文章优化（Coze能力降级版）
 
 本技能只在消息中执行语义分析与候选生成。除非当前Coze工作流提供了可核验工具结果，否则本技能不假定能够访问本地文件系统、计算SHA、执行脚本、验证Schema、调用外部模型网关或提交原子事务。
+
+遇到 Excel 或其他非纯文本文件时，先按[文件文字提取与回填](references/file-roundtrip.md)建立可回填的 TXT，再对选中文字执行下述文章流程。全文复审核准的候选应逐项写回原格式副本，并重新打开核验。
 
 ## 必读
 

@@ -1,10 +1,12 @@
 ---
 name: ainovel-article-optimization-50k
-description: "使用AINovelWritingSuite文章产品规则库优化不超过50000个Unicode字符的既有TXT、Markdown或粘贴文本。当任务需要原稿SHA锁定、作者选择优化范围、语义分段、候选改写、全文独立复核、差异交付或断点恢复时使用；50001字符必须在运行、候选和模型调用创建前阻断。"
+description: "优化不超过50000个Unicode字符的既有文字。支持TXT、Markdown、粘贴文本，以及Excel等文件中的文字提取、分段优化、全文复审和按位置回填副本。保留原稿、作者语气、公式和结构。"
 ---
 # 五万字内文章优化
 
 使用本技能时，主AI负责语义判断、创作、复读和最终核验；脚本只能做计数、SHA、格式、链接和Schema等机械检查，不能代填文学结论或作者裁决。
+
+遇到 Excel 或其他非纯文本文件时，先按[文件文字提取与回填](references/file-roundtrip.md)建立可回填的 TXT，再对选中文字执行下述文章流程。全文复审核准的候选应逐项写回原格式副本，并重新打开核验。
 
 ## 必读
 

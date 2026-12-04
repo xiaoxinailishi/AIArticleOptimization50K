@@ -2,6 +2,8 @@
 
 [中文首页](README.md) | English
 
+[Download the v1.1.0 SkillHub package](packages/aiarticleoptimization50k-1.1.0.zip). Extract selected text from an .xlsx workbook, review the edits, and return them to their original cells in a copy. Word guidance covers paragraphs and tables; preservation of complex layouts and tracked changes has not been tested.
+
 ## Current local library entry points (2026-10-09)
 
 The repository root now includes a complete [rule library](规则库/README.md) and separate [weight library](权重库/README.md). No historical directory is needed. Original RuleLibrary and embedded skill references remain for compatibility. This directory update does not change skill/rule versions or acceptance status.
